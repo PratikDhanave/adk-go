@@ -60,6 +60,7 @@ type Event struct {
 	IsolationScope      string                                      `json:"isolationScope,omitempty"`
 	Routes              []string                                    `json:"routes,omitempty"`
 	RequestedInput      *session.RequestInput                       `json:"requestedInput,omitempty"`
+	CustomMetadata      map[string]any                              `json:"customMetadata,omitempty"`
 }
 
 // ToSessionEvent maps Event data struct to session.Event
@@ -89,6 +90,7 @@ func ToSessionEvent(event Event) *session.Event {
 			ModelVersion:        event.ModelVersion,
 			InputTranscription:  event.InputTranscription,
 			OutputTranscription: event.OutputTranscription,
+			CustomMetadata:      event.CustomMetadata,
 		},
 		Actions: session.EventActions{
 			StateDelta:                 event.Actions.StateDelta,
@@ -115,6 +117,7 @@ func FromSessionEvent(event session.Event) Event {
 		IsolationScope:      event.IsolationScope,
 		Routes:              event.Routes,
 		RequestedInput:      event.RequestedInput,
+		CustomMetadata:      event.LLMResponse.CustomMetadata,
 		AvgLogprobs:         event.LLMResponse.AvgLogprobs,
 		Content:             event.LLMResponse.Content,
 		GroundingMetadata:   event.LLMResponse.GroundingMetadata,
